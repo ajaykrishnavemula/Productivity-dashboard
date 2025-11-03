@@ -1,0 +1,329 @@
+/* ============================================
+   PRODUCTIVITY DASHBOARD - GAMES STYLES
+   Rock Paper Scissors game specific styles
+   ============================================ */
+
+/* ============================================
+   GAMES CONTAINER
+   ============================================ */
+
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+/* ============================================
+   GAME CARD
+   ============================================ */
+
+.game-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 2px solid var(--border);
+}
+
+.game-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* ============================================
+   GAME SCORE
+   ============================================ */
+
+.game-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+    border-radius: var(--radius-lg);
+}
+
+.score-item {
+    text-align: center;
+}
+
+.score-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.score-value {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-600);
+    line-height: 1;
+}
+
+.score-divider {
+    font-size: 2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* ============================================
+   GAME OPTIONS
+   ============================================ */
+
+.game-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.game-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xl) var(--spacing-md);
+    border: 2px solid var(--border);
+    background-color: var(--background);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.game-btn:hover:not(:disabled) {
+    border-color: var(--primary-500);
+    background-color: var(--primary-50);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.game-btn:active:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.game-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.game-icon {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+/* ============================================
+   GAME RESULT
+   ============================================ */
+
+.game-result {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    background-color: var(--gray-50);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.result-message {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+    margin: 0;
+}
+
+.result-message.win {
+    color: var(--success-600);
+}
+
+.result-message.lose {
+    color: var(--danger-600);
+}
+
+.result-message.tie {
+    color: var(--warning-600);
+}
+
+.winner-message {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+    animation: pulse 1s ease-in-out;
+}
+
+.winner-message.player-wins {
+    color: var(--success-600);
+}
+
+.winner-message.computer-wins {
+    color: var(--danger-600);
+}
+
+/* ============================================
+   GAME STATS
+   ============================================ */
+
+.game-stats {
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border);
+}
+
+.game-stats h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.stat-item {
+    background-color: var(--gray-50);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.stat-item .stat-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-item .stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-600);
+}
+
+/* ============================================
+   GAME ANIMATIONS
+   ============================================ */
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.game-btn.selected {
+    animation: bounce 0.5s ease-in-out;
+}
+
+.game-result.show {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-card {
+        padding: var(--spacing-lg);
+    }
+    
+    .game-score {
+        padding: var(--spacing-lg);
+        gap: var(--spacing-lg);
+    }
+    
+    .score-value {
+        font-size: 2.5rem;
+    }
+    
+    .game-options {
+        gap: var(--spacing-sm);
+    }
+    
+    .game-btn {
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+    
+    .game-icon {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        align-items: stretch;
+    }
+    
+    .game-header h3 {
+        font-size: 1.25rem;
+    }
+    
+    .game-score {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    .score-divider {
+        transform: rotate(90deg);
+    }
+    
+    .game-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: var(--spacing-md);
+    }
+    
+    .game-icon {
+        font-size: 2rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+

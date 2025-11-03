@@ -1,0 +1,341 @@
+/* ============================================
+   PRODUCTIVITY DASHBOARD - LIBRARY STYLES
+   Reading list/library specific styles
+   ============================================ */
+
+/* ============================================
+   LIBRARY STATS
+   ============================================ */
+
+.library-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* ============================================
+   BOOKS GRID
+   ============================================ */
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* ============================================
+   BOOK CARD
+   ============================================ */
+
+.book-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.book-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.book-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-500), var(--secondary-500));
+}
+
+/* Book Status Colors */
+.book-card.reading::before {
+    background: linear-gradient(90deg, var(--primary-500), var(--primary-600));
+}
+
+.book-card.completed::before {
+    background: linear-gradient(90deg, var(--success-500), var(--success-600));
+}
+
+.book-card.wishlist::before {
+    background: linear-gradient(90deg, var(--warning-500), var(--warning-600));
+}
+
+/* ============================================
+   BOOK HEADER
+   ============================================ */
+
+.book-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.book-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.book-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.book-action-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.book-action-btn:hover {
+    background-color: var(--gray-100);
+    color: var(--text-primary);
+}
+
+.book-action-btn.edit:hover {
+    background-color: var(--primary-100);
+    color: var(--primary-600);
+}
+
+.book-action-btn.delete:hover {
+    background-color: var(--danger-100);
+    color: var(--danger-600);
+}
+
+/* ============================================
+   BOOK CONTENT
+   ============================================ */
+
+.book-content {
+    margin-bottom: var(--spacing-md);
+}
+
+.book-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-xs) 0;
+    line-height: 1.4;
+}
+
+.book-author {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    margin: 0 0 var(--spacing-sm) 0;
+}
+
+.book-genre {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    background-color: var(--gray-100);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   BOOK PROGRESS
+   ============================================ */
+
+.book-progress {
+    margin-top: var(--spacing-md);
+}
+
+.progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+}
+
+.progress-label {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.progress-percentage {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary-600);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-500), var(--secondary-500));
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+}
+
+.book-card.completed .progress-bar-fill {
+    background: linear-gradient(90deg, var(--success-500), var(--success-600));
+}
+
+.progress-pages {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-xs);
+}
+
+/* ============================================
+   BOOK STATUS BADGE
+   ============================================ */
+
+.book-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.book-status.reading {
+    background-color: var(--primary-100);
+    color: var(--primary-700);
+}
+
+.book-status.completed {
+    background-color: var(--success-100);
+    color: var(--success-700);
+}
+
+.book-status.wishlist {
+    background-color: var(--warning-100);
+    color: var(--warning-700);
+}
+
+/* ============================================
+   BOOK FOOTER
+   ============================================ */
+
+.book-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border);
+    margin-top: var(--spacing-md);
+}
+
+.book-date {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.books-grid .empty-state {
+    grid-column: 1 / -1;
+    padding: var(--spacing-2xl);
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.books-grid .empty-state::before {
+    content: '📚';
+    display: block;
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   BOOK ANIMATIONS
+   ============================================ */
+
+@keyframes bookAdded {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.book-card.new {
+    animation: bookAdded 0.4s ease-out;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .book-card {
+        padding: var(--spacing-md);
+    }
+    
+    .library-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .book-title {
+        font-size: 1rem;
+    }
+    
+    .book-author {
+        font-size: 0.875rem;
+    }
+    
+    .book-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+}
+
+

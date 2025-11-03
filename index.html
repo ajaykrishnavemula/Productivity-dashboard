@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Productivity Dashboard - Manage tasks, track calories, play games, and organize your reading list">
+    <title>Productivity Dashboard</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/todo.css">
+    <link rel="stylesheet" href="css/calorie.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/library.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Dashboard Container -->
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">
+                    <span class="app-icon">📊</span>
+                    <span>Productivity Hub</span>
+                </h1>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="overview">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Overview</span>
+                </button>
+                <button class="nav-item" data-view="todo">
+                    <span class="nav-icon">✓</span>
+                    <span class="nav-text">Tasks</span>
+                    <span class="nav-badge" id="todo-count">0</span>
+                </button>
+                <button class="nav-item" data-view="calorie">
+                    <span class="nav-icon">🍎</span>
+                    <span class="nav-text">Calories</span>
+                </button>
+                <button class="nav-item" data-view="games">
+                    <span class="nav-icon">🎮</span>
+                    <span class="nav-text">Games</span>
+                </button>
+                <button class="nav-item" data-view="library">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Reading List</span>
+                    <span class="nav-badge" id="books-count">0</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h2 class="view-title" id="current-view-title">Overview</h2>
+                    <p class="view-subtitle" id="current-date"></p>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span class="user-greeting">Hello, <strong id="user-name">User</strong>!</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <div class="overview-grid">
+                    <!-- Quick Stats Cards -->
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" id="overview-tasks">0</h3>
+                            <p class="stat-label">Active Tasks</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🍎</div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" id="overview-calories">0</h3>
+                            <p class="stat-label">Calories Today</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" id="overview-games">0</h3>
+                            <p class="stat-label">Games Played</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" id="overview-books">0</h3>
+                            <p class="stat-label">Books Reading</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recent-activity" class="activity-list">
+                            <p class="empty-state">No recent activity</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Todo Section -->
+            <section id="todo-section" class="content-section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <button class="btn btn-primary" id="add-task-btn">
+                            <span>+ Add Task</span>
+                        </button>
+                    </div>
+                    <div class="section-header-right">
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                        <select id="task-sort" class="select-input">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="priority-desc">High Priority</option>
+                            <option value="priority-asc">Low Priority</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tasks-container" id="tasks-container">
+                    <p class="empty-state">No tasks yet. Create your first task!</p>
+                </div>
+            </section>
+
+            <!-- Calorie Tracker Section -->
+            <section id="calorie-section" class="content-section">
+                <div class="calorie-header">
+                    <div class="budget-card">
+                        <label for="daily-budget">Daily Calorie Budget</label>
+                        <input type="number" id="daily-budget" class="input-field" placeholder="2000" min="0">
+                    </div>
+                </div>
+
+                <div class="calorie-grid">
+                    <!-- Breakfast -->
+                    <div class="meal-card" id="breakfast">
+                        <div class="meal-header">
+                            <h3>🌅 Breakfast</h3>
+                            <button class="btn-icon add-entry-btn" data-meal="breakfast">+</button>
+                        </div>
+                        <div class="meal-entries"></div>
+                        <div class="meal-total">Total: <span class="calories-value">0</span> cal</div>
+                    </div>
+
+                    <!-- Lunch -->
+                    <div class="meal-card" id="lunch">
+                        <div class="meal-header">
+                            <h3>☀️ Lunch</h3>
+                            <button class="btn-icon add-entry-btn" data-meal="lunch">+</button>
+                        </div>
+                        <div class="meal-entries"></div>
+                        <div class="meal-total">Total: <span class="calories-value">0</span> cal</div>
+                    </div>
+
+                    <!-- Dinner -->
+                    <div class="meal-card" id="dinner">
+                        <div class="meal-header">
+                            <h3>🌙 Dinner</h3>
+                            <button class="btn-icon add-entry-btn" data-meal="dinner">+</button>
+                        </div>
+                        <div class="meal-entries"></div>
+                        <div class="meal-total">Total: <span class="calories-value">0</span> cal</div>
+                    </div>
+
+                    <!-- Snacks -->
+                    <div class="meal-card" id="snacks">
+                        <div class="meal-header">
+                            <h3>🍿 Snacks</h3>
+                            <button class="btn-icon add-entry-btn" data-meal="snacks">+</button>
+                        </div>
+                        <div class="meal-entries"></div>
+                        <div class="meal-total">Total: <span class="calories-value">0</span> cal</div>
+                    </div>
+
+                    <!-- Exercise -->
+                    <div class="meal-card" id="exercise">
+                        <div class="meal-header">
+                            <h3>💪 Exercise</h3>
+                            <button class="btn-icon add-entry-btn" data-meal="exercise">+</button>
+                        </div>
+                        <div class="meal-entries"></div>
+                        <div class="meal-total">Burned: <span class="calories-value">0</span> cal</div>
+                    </div>
+                </div>
+
+                <!-- Summary Card -->
+                <div class="card calorie-summary">
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Budget</span>
+                            <span class="summary-value" id="budget-display">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Consumed</span>
+                            <span class="summary-value" id="consumed-display">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Burned</span>
+                            <span class="summary-value success" id="burned-display">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Remaining</span>
+                            <span class="summary-value" id="remaining-display">0</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="calorie-progress"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Section -->
+            <section id="games-section" class="content-section">
+                <div class="games-container">
+                    <!-- Rock Paper Scissors Game -->
+                    <div class="game-card">
+                        <div class="game-header">
+                            <h3>✊✋✌️ Rock Paper Scissors</h3>
+                            <button class="btn-secondary btn-sm" id="reset-game-btn">Reset Game</button>
+                        </div>
+                        
+                        <div class="game-score">
+                            <div class="score-item">
+                                <span class="score-label">You</span>
+                                <span class="score-value" id="player-score">0</span>
+                            </div>
+                            <div class="score-divider">-</div>
+                            <div class="score-item">
+                                <span class="score-label">Computer</span>
+                                <span class="score-value" id="computer-score">0</span>
+                            </div>
+                        </div>
+
+                        <div class="game-options" id="game-options">
+                            <button class="game-btn" data-choice="Rock">
+                                <span class="game-icon">✊</span>
+                                <span>Rock</span>
+                            </button>
+                            <button class="game-btn" data-choice="Paper">
+                                <span class="game-icon">✋</span>
+                                <span>Paper</span>
+                            </button>
+                            <button class="game-btn" data-choice="Scissors">
+                                <span class="game-icon">✌️</span>
+                                <span>Scissors</span>
+                            </button>
+                        </div>
+
+                        <div class="game-result">
+                            <p id="round-result" class="result-message"></p>
+                            <p id="winner-message" class="winner-message"></p>
+                        </div>
+
+                        <!-- Game Stats -->
+                        <div class="game-stats">
+                            <h4>Statistics</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">Games Played</span>
+                                    <span class="stat-value" id="games-played">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Win Rate</span>
+                                    <span class="stat-value" id="win-rate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Library Section -->
+            <section id="library-section" class="content-section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <button class="btn btn-primary" id="add-book-btn">
+                            <span>+ Add Book</span>
+                        </button>
+                    </div>
+                    <div class="section-header-right">
+                        <input type="text" id="book-search" class="input-field" placeholder="Search books...">
+                        <select id="book-filter" class="select-input">
+                            <option value="all">All Books</option>
+                            <option value="reading">Currently Reading</option>
+                            <option value="completed">Completed</option>
+                            <option value="wishlist">Wishlist</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="library-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📖</div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" id="total-books">0</h3>
+                            <p class="stat-label">Total Books</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" id="total-pages">0</h3>
+                            <p class="stat-label">Pages Read</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="books-grid" id="books-container">
+                    <p class="empty-state">No books in your library. Add your first book!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="task-modal-title">Add New Task</h3>
+                <button class="modal-close" id="close-task-modal">&times;</button>
+            </div>
+            <form id="task-form" class="modal-body">
+                <div class="form-group">
+                    <label for="task-title">Task Title *</label>
+                    <input type="text" id="task-title" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" class="input-field" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-due-date">Due Date</label>
+                        <input type="date" id="task-due-date" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" class="input-field">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-task-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-task-btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Meal Entry Modal -->
+    <div id="meal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="meal-modal-title">Add Entry</h3>
+                <button class="modal-close" id="close-meal-modal">&times;</button>
+            </div>
+            <form id="meal-form" class="modal-body">
+                <div class="form-group">
+                    <label for="entry-name">Name *</label>
+                    <input type="text" id="entry-name" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="entry-calories">Calories *</label>
+                    <input type="number" id="entry-calories" class="input-field" min="0" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-meal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Modal -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="book-modal-title">Add New Book</h3>
+                <button class="modal-close" id="close-book-modal">&times;</button>
+            </div>
+            <form id="book-form" class="modal-body">
+                <div class="form-group">
+                    <label for="book-title">Book Title *</label>
+                    <input type="text" id="book-title" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-author">Author *</label>
+                    <input type="text" id="book-author" class="input-field" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="book-pages">Total Pages *</label>
+                        <input type="number" id="book-pages" class="input-field" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-current-page">Current Page</label>
+                        <input type="number" id="book-current-page" class="input-field" min="0" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="book-genre">Genre</label>
+                    <input type="text" id="book-genre" class="input-field" placeholder="e.g., Fiction, Self-help">
+                </div>
+                <div class="form-group">
+                    <label for="book-status">Status</label>
+                    <select id="book-status" class="input-field">
+                        <option value="wishlist">Wishlist</option>
+                        <option value="reading" selected>Currently Reading</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-book-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-book-btn">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/config.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/validation.js"></script>
+    <script src="js/utils/dateUtils.js"></script>
+    <script src="js/services/storage.js"></script>
+    <script src="js/services/eventBus.js"></script>
+    <script src="js/modules/navigation.js"></script>
+    <script src="js/modules/todoManager.js"></script>
+    <script src="js/modules/calorieTracker.js"></script>
+    <script src="js/modules/gameEngine.js"></script>
+    <script src="js/modules/libraryManager.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

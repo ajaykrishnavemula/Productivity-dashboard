@@ -1,0 +1,344 @@
+/* ============================================
+   PRODUCTIVITY DASHBOARD - TODO STYLES
+   Task management specific styles
+   ============================================ */
+
+/* ============================================
+   TASKS CONTAINER
+   ============================================ */
+
+.tasks-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* ============================================
+   TASK CARD
+   ============================================ */
+
+.task-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    position: relative;
+}
+
+.task-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.task-card.completed {
+    opacity: 0.7;
+    background-color: var(--gray-50);
+}
+
+.task-card.completed .task-title {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+/* Priority Border */
+.task-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.task-card.priority-low::before {
+    background-color: var(--gray-400);
+}
+
+.task-card.priority-medium::before {
+    background-color: var(--warning-500);
+}
+
+.task-card.priority-high::before {
+    background-color: var(--danger-500);
+}
+
+/* ============================================
+   TASK HEADER
+   ============================================ */
+
+.task-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-xs) 0;
+    word-wrap: break-word;
+}
+
+.task-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ============================================
+   TASK META
+   ============================================ */
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.task-meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.task-meta-icon {
+    font-size: 1rem;
+}
+
+.task-due-date {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.25rem 0.5rem;
+    background-color: var(--gray-100);
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+}
+
+.task-due-date.overdue {
+    background-color: var(--danger-100);
+    color: var(--danger-700);
+}
+
+.task-due-date.today {
+    background-color: var(--warning-100);
+    color: var(--warning-700);
+}
+
+.task-due-date.upcoming {
+    background-color: var(--success-100);
+    color: var(--success-700);
+}
+
+/* ============================================
+   TASK ACTIONS
+   ============================================ */
+
+.task-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-left: auto;
+}
+
+.task-action-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.125rem;
+}
+
+.task-action-btn:hover {
+    background-color: var(--gray-100);
+    color: var(--text-primary);
+}
+
+.task-action-btn.edit:hover {
+    background-color: var(--primary-100);
+    color: var(--primary-600);
+}
+
+.task-action-btn.delete:hover {
+    background-color: var(--danger-100);
+    color: var(--danger-600);
+}
+
+/* ============================================
+   TASK PRIORITY BADGE
+   ============================================ */
+
+.task-priority {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.task-priority.low {
+    background-color: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.task-priority.medium {
+    background-color: var(--warning-100);
+    color: var(--warning-700);
+}
+
+.task-priority.high {
+    background-color: var(--danger-100);
+    color: var(--danger-700);
+}
+
+/* ============================================
+   TASK STATS
+   ============================================ */
+
+.task-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.task-stat-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    text-align: center;
+}
+
+.task-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-xs) 0;
+}
+
+.task-stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ============================================
+   TASK FORM SPECIFIC
+   ============================================ */
+
+#task-form .form-group:last-of-type {
+    margin-bottom: 0;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.tasks-container .empty-state {
+    padding: var(--spacing-2xl);
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.tasks-container .empty-state::before {
+    content: '📝';
+    display: block;
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   TASK ANIMATIONS
+   ============================================ */
+
+@keyframes taskComplete {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.task-card.completing {
+    animation: taskComplete 0.3s ease-in-out;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .task-card {
+        padding: var(--spacing-md);
+    }
+    
+    .task-header {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .task-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .task-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+    
+    .task-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .task-title {
+        font-size: 0.9375rem;
+    }
+    
+    .task-description {
+        font-size: 0.8125rem;
+    }
+}
+
+

@@ -1,0 +1,287 @@
+/* ============================================
+   PRODUCTIVITY DASHBOARD - CALORIE TRACKER STYLES
+   Calorie tracking specific styles
+   ============================================ */
+
+/* ============================================
+   CALORIE HEADER
+   ============================================ */
+
+.calorie-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.budget-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    max-width: 400px;
+}
+
+.budget-card label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.budget-card .input-field {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   CALORIE GRID
+   ============================================ */
+
+.calorie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* ============================================
+   MEAL CARD
+   ============================================ */
+
+.meal-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-fast);
+}
+
+.meal-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.meal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border);
+}
+
+.meal-header h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.add-entry-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: var(--primary-100);
+    color: var(--primary-600);
+    border-radius: var(--radius-md);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-entry-btn:hover {
+    background-color: var(--primary-200);
+    transform: scale(1.1);
+}
+
+/* ============================================
+   MEAL ENTRIES
+   ============================================ */
+
+.meal-entries {
+    min-height: 100px;
+    margin-bottom: var(--spacing-md);
+}
+
+.meal-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.meal-entry:last-child {
+    border-bottom: none;
+}
+
+.entry-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.entry-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-xs) 0;
+    word-wrap: break-word;
+}
+
+.entry-calories {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.entry-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-left: var(--spacing-md);
+}
+
+.entry-delete-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.entry-delete-btn:hover {
+    background-color: var(--danger-100);
+    color: var(--danger-600);
+}
+
+/* ============================================
+   MEAL TOTAL
+   ============================================ */
+
+.meal-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--spacing-md);
+    border-top: 2px solid var(--border);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.calories-value {
+    font-size: 1.125rem;
+    color: var(--primary-600);
+}
+
+#exercise .calories-value {
+    color: var(--success-600);
+}
+
+/* ============================================
+   CALORIE SUMMARY
+   ============================================ */
+
+.calorie-summary {
+    background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+    border: 1px solid var(--primary-200);
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.summary-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.summary-value.success {
+    color: var(--success-600);
+}
+
+.summary-value.warning {
+    color: var(--warning-600);
+}
+
+.summary-value.danger {
+    color: var(--danger-600);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.meal-entries:empty::before {
+    content: 'No entries yet';
+    display: block;
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .calorie-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .calorie-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .meal-card {
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .summary-value {
+        font-size: 1.25rem;
+    }
+}
+
+
